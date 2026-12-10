@@ -3,6 +3,7 @@ import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { ScrollProgress } from "./ScrollProgress";
 import { Toaster } from "sonner";
+import { Assistant } from "../Assistant/Assistant";
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
@@ -11,6 +12,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
+      <Assistant />
       <Toaster position="bottom-right" richColors />
     </div>
   );
