@@ -2,7 +2,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import { useCallback, useEffect, useState, useRef } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { banners as fallbackBanners } from "@/data/site";
 import { listBanners, type BannerDoc } from "@/lib/cms";
 import { Reveal } from "./Reveal";
