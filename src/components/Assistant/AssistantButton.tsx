@@ -12,40 +12,48 @@ export const AssistantButton: React.FC<AssistantButtonProps> = ({
   toggleAssistant,
 }) => {
   return (
-    <div className="fixed bottom-4 right-4 z-[100] sm:bottom-6 sm:right-6">
-      <motion.button
-        type="button"
-        onClick={toggleAssistant}
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 220, damping: 18, bounce: 0.35 }}
-        whileHover={{ scale: 1.03, y: -2, boxShadow: "0 18px 45px rgba(99, 102, 241, 0.24)" }}
-        whileTap={{ scale: 0.96 }}
-        aria-label={isOpen ? "Close assistant" : "Open assistant"}
-        className="flex items-center gap-3 rounded-full border border-white/70 bg-white/85 px-4 py-3 text-left shadow-[0_18px_48px_rgba(15,23,42,0.16)] backdrop-blur-xl ring-1 ring-indigo-100/80 outline-none transition focus-visible:ring-4 focus-visible:ring-violet-300/60"
-      >
-        <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 text-white shadow-lg shadow-indigo-500/20">
+    <motion.button
+      type="button"
+      onClick={toggleAssistant}
+      initial={{ scale: 0, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ type: "spring", stiffness: 260, damping: 20 }}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+      aria-label={isOpen ? "Close assistant" : "Open assistant"}
+      className="group relative flex items-center justify-center h-14 w-14 sm:w-auto sm:h-auto sm:px-5 sm:py-3 rounded-full bg-navy text-white shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-white/10 outline-none focus-visible:ring-4 focus-visible:ring-electric/30 overflow-hidden"
+    >
+      {/* Subtle background glow on hover */}
+      <div className="absolute inset-0 bg-electric/0 group-hover:bg-electric/10 transition-colors duration-300" />
+
+      <div className="relative flex items-center gap-3">
+        {/* Icon Container with Animated Swap */}
+        <div className="relative flex h-8 w-8 items-center justify-center shrink-0">
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
               key={isOpen ? "close" : "open"}
-              initial={{ opacity: 0, rotate: -20, scale: 0.7 }}
+              initial={{ opacity: 0, rotate: -90, scale: 0.5 }}
               animate={{ opacity: 1, rotate: 0, scale: 1 }}
-              exit={{ opacity: 0, rotate: 20, scale: 0.7 }}
-              transition={{ duration: 0.16 }}
-              className="flex items-center justify-center"
+              exit={{ opacity: 0, rotate: 90, scale: 0.5 }}
+              transition={{ duration: 0.2 }}
+              className="flex items-center justify-center text-white"
             >
-              {isOpen ? <X size={20} strokeWidth={2.2} /> : <Sparkles size={20} strokeWidth={2.2} />}
+              {isOpen ? <X size={20} strokeWidth={2.5} /> : <Sparkles size={20} strokeWidth={2.5} />}
             </motion.span>
           </AnimatePresence>
-          <span className="absolute bottom-0.5 right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_0_2px_rgba(255,255,255,0.9)]" />
+          
+          {/* Online Indicator */}
+          <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-navy" />
         </div>
 
-        <div className="min-w-0">
-          <p className="text-sm font-semibold text-slate-900">Ask Ali</p>
-          <p className="text-xs text-slate-500">Need help?</p>
+        {/* Text that reveals on desktop */}
+        <div className="hidden sm:block min-w-0 pr-1">
+          <p className="text-[13px] font-bold tracking-wide text-white">
+            {isOpen ? "Close Chat" : "Ask Ali"}
+          </p>
         </div>
-      </motion.button>
-    </div>
+      </div>
+    </motion.button>
   );
 };
 

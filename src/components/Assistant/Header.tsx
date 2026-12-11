@@ -8,25 +8,31 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ onRefresh, onClose }) => {
   return (
-    <div className="border-b border-white/20 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 px-3.5 py-3.5 text-white shadow-[0_14px_40px_rgba(99,102,241,0.22)] sm:px-4 sm:py-4">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-white/20 ring-1 ring-white/30 backdrop-blur">
-            <Sparkles className="h-5 w-5" />
-            <span className="absolute bottom-1 right-1 h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_0_3px_rgba(16,185,129,0.18)]" />
+    <div className="border-b border-white/10 bg-navy px-4 py-3.5 text-white sm:px-5 sm:py-4">
+      <div className="flex items-center justify-between gap-3">
+        
+        {/* Profile Section */}
+        <div className="flex items-center gap-3.5">
+          <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 backdrop-blur-sm">
+            <Sparkles className="h-4 w-4 text-electric" />
+            {/* Online Indicator */}
+            <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-navy" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold">Ask Ali</h3>
-            <p className="text-xs text-indigo-100">AliWebDigital Virtual Assistant</p>
+            <h3 className="text-sm font-semibold tracking-tight">Ask Ali</h3>
+            <p className="text-[11px] font-medium text-white/50 tracking-wide">
+              AI Assistant · Online
+            </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        {/* Action Buttons */}
+        <div className="flex items-center gap-1.5">
           {onRefresh ? (
             <button
               type="button"
               onClick={onRefresh}
-              className="rounded-full border border-white/20 bg-white/10 p-2 transition hover:bg-white/20"
+              className="grid size-8 place-items-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
               aria-label="Refresh conversation"
             >
               <RefreshCw className="h-4 w-4" />
@@ -37,13 +43,14 @@ export const Header: React.FC<HeaderProps> = ({ onRefresh, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full border border-white/20 bg-white/10 p-2 transition hover:bg-white/20"
+              className="grid size-8 place-items-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
               aria-label="Close assistant"
             >
               <X className="h-4 w-4" />
             </button>
           ) : null}
         </div>
+        
       </div>
     </div>
   );

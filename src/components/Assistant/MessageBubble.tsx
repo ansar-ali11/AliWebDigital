@@ -1,4 +1,4 @@
-import { Bot, Sparkles } from "lucide-react";
+import { Bot } from "lucide-react";
 import { motion } from "framer-motion";
 import React from "react";
 import type { ChatMessage } from "../../types/assistant";
@@ -6,36 +6,6 @@ import type { ChatMessage } from "../../types/assistant";
 interface MessageBubbleProps {
   message: ChatMessage;
 }
-
-const renderMessageContent = (text: string) => {
-  const lines = text.split("\n");
-  const elements: React.ReactNode[] = [];
-
-  lines.forEach((line, lineIndex) => {
-    if (!line.trim()) {
-      elements.push(<div key={`empty-${lineIndex}`} className="h-1" />);
-      return;
-    }
-
-    if (line.startsWith("- ") || line.startsWith("• ")) {
-      const item = line.replace(/^-\s|^•\s/, "");
-      elements.push(
-        <li key={`bullet-${lineIndex}`} className="ml-4 list-disc text-sm leading-6 text-inherit">
-          {renderInlineText(item)}
-        </li>,
-      );
-      return;
-    }
-
-    elements.push(
-      <p key={`line-${lineIndex}`} className="text-sm leading-6 text-inherit">
-        {renderInlineText(line)}
-      </p>,
-    );
-  });
-
-  return <>{elements}</>;
-};
 
 const renderInlineText = (text: string) => {
   const parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
@@ -48,9 +18,38 @@ const renderInlineText = (text: string) => {
         </strong>
       );
     }
-
     return <React.Fragment key={`${part}-${index}`}>{part}</React.Fragment>;
   });
+};
+
+const renderMessageContent = (text: string) => {
+  const lines = text.split("\n");
+  const elements: React.ReactNode[] = [];
+
+  lines.forEach((line, lineIndex) => {
+    if (!line.trim()) {
+      elements.push(<div key={`empty-${lineIndex}`} className="h-2" />);
+      return;
+    }
+
+    if (line.startsWith("- ") || line.startsWith("• ")) {
+      const item = line.replace(/^-\s|^•\s/, "");
+      elements.push(
+        <li key={`bullet-${lineIndex}`} className="ml-4 list-disc text-[13.5px] leading-relaxed text-inherit mb-1">
+          {renderInlineText(item)}
+        </li>,
+      );
+      return;
+    }
+
+    elements.push(
+      <p key={`line-${lineIndex}`} className="text-[13.5px] leading-relaxed text-inherit mb-1">
+        {renderInlineText(line)}
+      </p>,
+    );
+  });
+
+  return <>{elements}</>;
 };
 
 export const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
@@ -58,39 +57,41 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({ message }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2 }}
-      className={`flex ${isAssistant ? "justify-start" : "justify-end"}`}
+      initial={{ opacity: 0, y: 10, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      className={`flex ${isAssistant ? "justify-start" : "justify-end"} mb-3`}
     >
-      <div className={`flex max-w-[92%] items-end gap-2 sm:max-w-[85%] ${isAssistant ? "flex-row" : "flex-row-reverse"}`}>
+      <div className={`flex max-w-[90%] items-end gap-2.5 sm:max-w-[85%] ${isAssistant ? "flex-row" : "flex-row-reverse"}`}>
+        
+        {/* Assistant Avatar */}
         {isAssistant ? (
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-navy text-white shadow-sm mb-1">
             <Bot className="h-4 w-4" />
           </div>
         ) : null}
 
+        {/* Message Bubble */}
         <div
-          className={`rounded-[1.2rem] px-3.5 py-2.75 text-sm leading-6 shadow-sm ${
+          className={`relative px-4 py-3 shadow-sm ${
             isAssistant
-              ? "border border-slate-200/80 bg-white/95 text-slate-700 shadow-slate-200/60"
-              : "bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 text-white shadow-indigo-500/20"
+              ? "rounded-2xl rounded-tl-sm border border-navy/5 bg-white text-navy/80"
+              : "rounded-2xl rounded-tr-sm bg-electric text-white"
           }`}
         >
-          {isAssistant ? (
-            <div className="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-              <Sparkles className="h-3.5 w-3.5 text-indigo-500" />
-              Ask Ali
-            </div>
-          ) : null}
-          <div className="space-y-1">{renderMessageContent(message.text)}</div>
-          <p className={`mt-2 text-[10px] font-medium ${isAssistant ? "text-slate-400" : "text-white/70"}`}>
-            {new Date(message.timestamp).toLocaleTimeString([], {
-              hour: "numeric",
-              minute: "2-digit",
-            })}
-          </p>
+          <div className="space-y-0.5">{renderMessageContent(message.text)}</div>
+          
+          {/* Timestamp */}
+          <div className={`mt-1.5 flex ${isAssistant ? "justify-start" : "justify-end"}`}>
+            <p className={`text-[10px] font-medium tracking-wide ${isAssistant ? "text-navy/30" : "text-white/60"}`}>
+              {new Date(message.timestamp).toLocaleTimeString([], {
+                hour: "numeric",
+                minute: "2-digit",
+              })}
+            </p>
+          </div>
         </div>
+
       </div>
     </motion.div>
   );
